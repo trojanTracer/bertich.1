@@ -3,16 +3,15 @@
 using namespace std;
 
 int main (int argc, char* argv[]) {
-    int iterations;
-
     //Immediately return if no argument was passed
     if (argc < 2) {
-        cout << "Please provide at least one argument for the child process." << endl;
+        cout << "Please provide at least one argument for the user process." << endl;
         return 1;
     }
 
-    iterations = atoi(argv[1]);
+    int iterations = atoi(argv[1]);
 
+    //User process work
     for (int i = 1; i <= iterations; i++) {
         cout << "USER PID: " << getpid() << "\tPPID: " << getppid() <<
             "\tIteration: " << i << "...before sleeping" << endl;
@@ -22,5 +21,7 @@ int main (int argc, char* argv[]) {
         cout << "USER PID: " << getpid() << "\tPPID: " << getppid() <<
             "\tIteration: " << i << "...after sleeping" << endl << endl;
     }
+
+    //End of the user process
     return 0;
 }
