@@ -3,11 +3,11 @@
 CC	= g++
 CFLAGS  = -g3
 
-TARGET1 = USER
-TARGET2 = OSS
+TARGET1 = user
+TARGET2 = oss
 
-OBJS1	= USER.o
-OBJS2	= OSS.o
+OBJS1	= user.o
+OBJS2	= oss.o
 
 all:	$(TARGET1) $(TARGET2)
 
@@ -17,11 +17,11 @@ $(TARGET1):	$(OBJS1)
 $(TARGET2):	$(OBJS2)
 	$(CC) -o $(TARGET2) $(OBJS2)
 
-USER.o:		USER.cpp
-	$(CC) $(CFLAGS) -c USER.cpp
+user.o:		user.cpp
+	$(CC) $(CFLAGS) -c user.cpp
 
-OSS.o:		OSS.cpp
-	$(CC) $(CFLAGS) -c OSS.cpp
+oss.o:		oss.cpp
+	$(CC) $(CFLAGS) -c oss.cpp
 
 clean:
 	/bin/rm -f *.o $(TARGET1) $(TARGET2)

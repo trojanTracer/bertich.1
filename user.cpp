@@ -13,12 +13,12 @@ int main (int argc, char* argv[]) {
 
     //User process work
     for (int i = 1; i <= iterations; i++) {
-        cout << "USER PID: " << getpid() << "\tPPID: " << getppid() <<
+        cout << "user PID: " << getpid() << "\tPPID: " << getppid() <<
             "\tIteration: " << i << "...before sleeping" << endl;
 
         sleep(1);
 
-        cout << "USER PID: " << getpid() << "\tPPID: " << getppid() <<
+        cout << "user PID: " << getpid() << "\tPPID: " << getppid() <<
             "\tIteration: " << i << "...after sleeping" << endl << endl;
     }
 
