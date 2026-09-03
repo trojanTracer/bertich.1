@@ -1,11 +1,16 @@
+/*
+ *  Created By: Nicklaus Bertich
+ *  Date: 9/2/2026
+ */
+
 #include <iostream>
 #include <unistd.h>
 using namespace std;
 
 int main (int argc, char* argv[]) {
     //Immediately return if no argument was passed
-    if (argc < 2) {
-        cout << "Please provide at least one argument for the user process." << endl;
+    if (argc != 2) {
+        cout << "Only one argument is accepted for the user process." << endl;
         return 1;
     }
 
@@ -13,12 +18,12 @@ int main (int argc, char* argv[]) {
 
     //User process work
     for (int i = 1; i <= iterations; i++) {
-        cout << "user PID: " << getpid() << "\tPPID: " << getppid() <<
+        cout << "user PID: " << getpid() << "\tparent PID: " << getppid() <<
             "\tIteration: " << i << "...before sleeping" << endl;
 
         sleep(1);
 
-        cout << "user PID: " << getpid() << "\tPPID: " << getppid() <<
+        cout << "user PID: " << getpid() << "\tparent PID: " << getppid() <<
             "\tIteration: " << i << "...after sleeping" << endl;
     }
 

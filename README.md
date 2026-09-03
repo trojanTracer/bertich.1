@@ -2,18 +2,20 @@ Name: Nicklaus Bertich
 Date: 9/2/2026
 Environment: CLion
 How to compile the project:
-Type ’make’
+    Type ’make’
 Example of how to run the project:
-./oss -n 5 -s 2 -t 3
+    ./oss -n 5 -s 2 -t 3
 
-Generative AI used: Google Gemini
+
+Generative AI used: 
+    Google Gemini
 
 Prompts:
-save an int as a string c++
+    save an int as a string c++
 
 Summary:
-This Google search returned 3 different code snippets of which I found this line most interesting
-// Convert and save the int as a string
-std::string text = std::to_string(number);
+    This Google search returned 3 different code snippets of which I found this line most interesting
+    // Convert and save the int as a string
+    std::string text = std::to_string(number);
 
     I typed to_string(iter) into the editor, everything was fine, and I thought "its that easy huh"

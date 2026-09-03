@@ -1,3 +1,8 @@
+/*
+ *  Created By: Nicklaus Bertich
+ *  Date: 9/2/2026
+ */
+
 #include <iostream>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -13,7 +18,7 @@ int main (int argc, char* argv[]) {
     /*
      *  Parse the command line arguments (-h -n -s -t)
      */
-    //Check if no arguments provided and terminate
+    //Check if no arguments are provided
     if (argc == 1) {
         cout << "Use option -h for assistance" << endl;
         cout << "Running oss with default arguments..." << endl << endl;
@@ -41,13 +46,17 @@ int main (int argc, char* argv[]) {
         }
     }
 
-    //Catch if any arguments are not initialized and use default value
-    if (proc == 0)
+    //Catch if any arguments are not initialized and set default value(s)
+    if (proc == 0) {
         proc = 5;
-    if (simul == 0)
+        cout << "Default n value set to... " << proc << endl;
+    } if (simul == 0) {
         simul = 2;
-    if (iter == 0)
+        cout << "Default s value set to... " << simul << endl;
+    } if (iter == 0) {
         iter = 3;
+        cout << "Default t value set to... " << iter << endl;
+    }
 
 
     /*
@@ -55,6 +64,7 @@ int main (int argc, char* argv[]) {
      */
     int count = 0;  //Current number of processes running
     int total = 0;  //Total number of processes that have launched
+
     while (count < simul) {
         //Fork the oss process into a new user process
         pid_t userpid = fork();
@@ -97,8 +107,8 @@ int main (int argc, char* argv[]) {
     /*
      *  Wait until all user processes are finished running and output a summary
      */
-    wait(0);
-    wait(0);
+    for (int i = 0; i < simul; i++)
+        wait(0);
     printf("\nThe operating system dispatched a total of %d processes\n", total);
 
 
