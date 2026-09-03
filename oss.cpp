@@ -117,6 +117,6 @@ void help() {
     cout << "-h   \t -> Displays this help message" << endl;
     cout << "-n ##\t -> Specify the total number of processes to launch" << endl;
     cout << "-s ##\t -> Specify the number of processes that can be running simultaneously" << endl;
-    cout << "-t ##\t -> Specify how long (in seconds) each user process is able to for" << endl << endl;
+    cout << "-t ##\t -> Specify how long (in seconds) each user process run for" << endl << endl;
     cout << "EXAMPLE USE CASE: \t ./oss -n 5 -s 2 -t 3" << endl;
 }
