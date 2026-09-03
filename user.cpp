@@ -19,7 +19,7 @@ int main (int argc, char* argv[]) {
         sleep(1);
 
         cout << "user PID: " << getpid() << "\tPPID: " << getppid() <<
-            "\tIteration: " << i << "...after sleeping" << endl << endl;
+            "\tIteration: " << i << "...after sleeping" << endl;
     }
 
     //End of the user process

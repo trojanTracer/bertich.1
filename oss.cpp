@@ -49,21 +49,58 @@ int main (int argc, char* argv[]) {
     if (iter == 0)
         iter = 3;
 
+
     /*
      *  Initially launch the limit number of processes
      */
+    int count = 0;  //Current number of processes running
+    int total = 0;  //Total number of processes that have launched
+    while (count < simul) {
+        //Fork the oss process into a new user process
+        pid_t userpid = fork();
+        if (userpid == 0) {
+            const string arg0 = "./user";
+            const string arg1 = to_string(iter);
+            execlp(arg0.c_str(), arg0.c_str(), arg1.c_str(),(char *)0);
 
+            cout << stderr << "\tExec failed, terminating..." << endl;
+            return 1;
+        }
 
+        cout << "oss has launched a new user process" << endl;
+        count++;
+        total++;
+    }
+
+    
     /*
      *  Continue to launch processes as the old ones expire
      */
+    while (total < proc) {
+        wait(0);
+        //Fork the oss process into a new user process
+        pid_t userpid = fork();
+        if (userpid == 0) {
+            const string arg0 = "./user";
+            const string arg1 = to_string(iter);
+            execlp(arg0.c_str(), arg0.c_str(), arg1.c_str(),(char *)0);
+
+            cout << stderr << "\tExec failed, terminating..." << endl;
+            return 1;
+        }
+
+        cout << "oss has launched a new user process" << endl;
+        total++;
+    }
 
 
     /*
      *  Wait until all user processes are finished running and output a summary
      */
     wait(0);
-    cout << "The Operating System dispatched a total of _____ processes" << endl;
+    wait(0);
+    printf("\nThe operating system dispatched a total of %d processes\n", total);
+
 
     /*
      *  End of program
