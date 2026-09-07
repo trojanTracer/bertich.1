@@ -3,6 +3,7 @@
  *  Date: 9/2/2026
  */
 
+
 #include <iostream>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -14,6 +15,7 @@ void help();
 
 int main (int argc, char* argv[]) {
     int option, proc = 0, simul = 0, iter = 0;
+
 
     /*
      *  Parse the command line arguments (-h -n -s -t)
@@ -49,13 +51,13 @@ int main (int argc, char* argv[]) {
     //Catch if any arguments are not initialized and set default value(s)
     if (proc == 0) {
         proc = 5;
-        cout << "Default n value set to... " << proc << endl;
+        cout << "Default n value set to: \t" << proc << endl;
     } if (simul == 0) {
         simul = 2;
-        cout << "Default s value set to... " << simul << endl;
+        cout << "Default s value set to: \t" << simul << endl;
     } if (iter == 0) {
         iter = 3;
-        cout << "Default t value set to... " << iter << endl;
+        cout << "Default t value set to: \t" << iter << endl;
     }
 
 
@@ -64,10 +66,11 @@ int main (int argc, char* argv[]) {
      */
     int count = 0;  //Current number of processes running
     int total = 0;  //Total number of processes that have launched
+    pid_t userpid;  //Hold the user process id after the fork call
 
     while (count < simul) {
         //Fork the oss process into a new user process
-        pid_t userpid = fork();
+        userpid = fork();
         if (userpid == 0) {
             const string arg0 = "./user";
             const string arg1 = to_string(iter);
@@ -89,7 +92,7 @@ int main (int argc, char* argv[]) {
     while (total < proc) {
         wait(0);
         //Fork the oss process into a new user process
-        pid_t userpid = fork();
+        userpid = fork();
         if (userpid == 0) {
             const string arg0 = "./user";
             const string arg1 = to_string(iter);
@@ -105,7 +108,7 @@ int main (int argc, char* argv[]) {
 
 
     /*
-     *  Wait until all user processes are finished running and output a summary
+     *  Wait until all user processes are finished running and output the summary
      */
     for (int i = 0; i < simul; i++)
         wait(0);

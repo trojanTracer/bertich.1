@@ -18,4 +18,8 @@ Summary:
     // Convert and save the int as a string
     std::string text = std::to_string(number);
 
-    I typed to_string(iter) into the editor, everything was fine, and I thought "its that easy huh"
+    I typed to_string(iter) into the editor, everything was fine, and I thought "so its that easy huh"
+
+
+Generative AI was not used for anything else as it was not necessary. For the getopt() I looked back at the code
+I wrote in CS 2750.
