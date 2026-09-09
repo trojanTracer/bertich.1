@@ -48,14 +48,14 @@ int main (int argc, char* argv[]) {
         }
     }
 
-    //Catch if any arguments are not initialized and set default value(s)
-    if (proc == 0) {
+    //Input Validation... Catch if user argument is 1 < x > 19 and set default value(s)
+    if (proc < 1 || proc > 19) {
         proc = 5;
         cout << "Default n value set to: \t" << proc << endl;
-    } if (simul == 0) {
+    } if (simul < 1 || simul > 19) {
         simul = 2;
         cout << "Default s value set to: \t" << simul << endl;
-    } if (iter == 0) {
+    } if (iter < 1 || iter > 19) {
         iter = 3;
         cout << "Default t value set to: \t" << iter << endl;
     }
