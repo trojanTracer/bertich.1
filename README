@@ -21,5 +21,10 @@ Summary:
     I typed to_string(iter) into the editor, everything was fine, and I thought "so its that easy huh"
 
 
-Generative AI was not used for anything else as it was not necessary. For the getopt() I looked back at the code
-I wrote in CS 2750.
+Generative AI was not used for anything else as it was not necessary. For the getopt() I looked back at the code I wrote in CS 2750.
+
+
+Project Purpose:
+The purpose of this project is to demonstrate fundamental operating system concepts related to process creation, execution, and management in a Linux environment. The project utilizes system calls such as `fork()`, `exec()`, and `wait()` to create and manage multiple child processes while enforcing a configurable limit on concurrent execution.
+
+Additionally, the project demonstrates command-line argument parsing, parent-child process relationships, process lifecycle management, and the use of a Makefile to automate the compilation and linking of multiple executables. This project establishes the foundation for more advanced operating system simulations developed in subsequent projects.
